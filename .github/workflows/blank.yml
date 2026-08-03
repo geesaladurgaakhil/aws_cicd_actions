@@ -33,5 +33,6 @@ jobs:
       - name: Install Dependencies
         run: pip install -r requirements.txt
       
-      - name: Run python app
-        run: python app.py
+      - name: Docker image
+        run: docker build -t pythonapp:v1 .
+      
