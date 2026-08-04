@@ -51,7 +51,7 @@ jobs:
         env:
           REGISTRY: ${{ steps.login-ecr.outputs.registry }}
           REPOSITORY: awscicdecr
-          IMAGE_TAG: ${{ github.sha }}
+          IMAGE_TAG: ${{ github.short-sha }}
         run: |
           docker build -t $REGISTRY/$REPOSITORY:$IMAGE_TAG .
           docker push $REGISTRY/$REPOSITORY:$IMAGE_TAG
