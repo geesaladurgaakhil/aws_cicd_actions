@@ -16,7 +16,7 @@ def test2():
     return "Response from Test API 2"
 
 @app.route("/test3")
-def test2():
+def test3():
     return "Response from Test API 3"
 
 if __name__ == "__main__":
