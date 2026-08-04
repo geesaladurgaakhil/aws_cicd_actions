@@ -79,5 +79,5 @@ jobs:
         run: |
           sed -i "s|image:.*|image: 986314681523.dkr.ecr.us-east-1.amazonaws.com/awscicdecr:${IMAGE_TAG}|g" k8s/deployment.yml
 
-          cat k8/deployment.yml 
+          cat k8s/deployment.yml 
      
