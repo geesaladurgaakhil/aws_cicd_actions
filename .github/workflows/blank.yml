@@ -49,7 +49,9 @@ jobs:
       
       - name: short sha
         id: vars
-        run: echo "IMAGE_TAG=$(git rev-parse --short HEAD)" >> $GITHUB_ENV
+        run: |
+          echo "IMAGE_TAG=$(git rev-parse --short HEAD)" >> $GITHUB_ENV
+          echo "image_tag=$IMAGE_TAG" >> $GITHUB_OUTPUT
 
       - name: Build Tag and push docker image to Amazon ECR
         env:
@@ -63,4 +65,19 @@ jobs:
     needs: build
     steps:
       - uses: actions/checkout@v4
+
+      - name: Configure AWS
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+         aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+         aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+         aws-region: ${{ secrets.AWS_REGION }}
+      
+      - name: Update deployment
+        env:
+          IMAGE_TAG: ${{ needs.build.outputs.inage_tag}}
+        run: |
+          sed -i "s|image:.*|image: 986314681523.dkr.ecr.us-east-1.amazonaws.com/awscicdecr:${IMAGE_TAG}|g" k8s/deployment.yml
+
+          cat deployment.yml 
      
