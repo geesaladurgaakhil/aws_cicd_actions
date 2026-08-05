@@ -77,7 +77,6 @@ jobs:
         env:
           IMAGE_TAG: ${{ needs.build.outputs.inage_tag}}
         run: |
-          sed -i "s|image:.*|image: 986314681523.dkr.ecr.us-east-1.amazonaws.com/awscicdecr:${IMAGE_TAG}|g" k8s/deployment.yml
-
-          cat k8s/deployment.yml 
+          sed -i "s|\$IMAGE_LATEST|$IMAGE_TAG|g" k8s/deployment.yml
+          cat k8s/deployment.yml
      
