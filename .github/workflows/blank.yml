@@ -75,7 +75,7 @@ jobs:
       
       - name: Update deployment
         env:
-          IMAGE_TAG: ${{ needs.build.outputs.inage_tag}}
+          IMAGE_TAG: ${{ needs.build.outputs.image_tag}}
         run: |
           sed -i "s|\$IMAGE_LATEST|$IMAGE_TAG|g" k8s/deployment.yml
           cat k8s/deployment.yml
