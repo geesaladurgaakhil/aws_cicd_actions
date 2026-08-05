@@ -13,6 +13,6 @@ spec:
     spec:
       containers:
       - name: pythonapp
-        image: 986314681523.dkr.ecr.us-east-1.amazonaws.com/awscicdecr:$IMAGE_LATEST
+        image: $IMAGE_NAME
         ports:
         - containerPort: 5000
