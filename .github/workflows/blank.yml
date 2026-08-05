@@ -18,7 +18,7 @@ jobs:
   # This workflow contains a single job called "build"
   build:
     outputs:
-      IMAGE_TAG: ${{ steps.var.outputs.image_tag }}
+      image_tag: ${{ steps.var.outputs.image_tag }}
     # The type of runner that the job will run on
     runs-on: ubuntu-latest   
 
@@ -77,12 +77,12 @@ jobs:
       
       - name: verify Tag
         run: |
-          echo "IMAGE_TAG=$IMAGE_TAG"
+          echo "${{ needs.build.outputs.image_tag }}"
       
       - name: Update deployment
         env:
           IMAGE_TAG: ${{ needs.build.outputs.image_tag }}
         run: |
-          sed -i "s|\$IMAGE_NAME|986314681523.dkr.ecr.us-east-1.amazonaws.com/awscicdecr:$IMAGE_TAG|g" k8s/deployment.yml
+          sed -i "s|\$IMAGE_NAME|986314681523.dkr.ecr.us-east-1.amazonaws.com/awscicdecr:${IMAGE_TAG}|g" k8s/deployment.yml
           cat k8s/deployment.yml
      
