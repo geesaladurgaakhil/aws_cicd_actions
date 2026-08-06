@@ -19,5 +19,9 @@ def test2():
 def test3():
     return "Response from Test API 3"
 
+@app.route("/test4")
+def test4():
+    return "Response from Test API 4"
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)
