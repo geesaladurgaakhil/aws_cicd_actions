@@ -95,4 +95,5 @@ jobs:
       - name: Deploy to eks
         run: |
           kubectl get nodes
+          kubectl apply -f k8s/deployment.yml
      
