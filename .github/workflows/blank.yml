@@ -87,4 +87,12 @@ jobs:
           sed -i "s|\$IMAGE_NAME|986314681523.dkr.ecr.us-east-1.amazonaws.com/awscicdecr:${IMAGE_TAG}|g" k8s/deployment.yml
           cat k8s/deployment.yml
           echo "updatde deployment file successfully"
+      
+      - name: Confifure Kubectl
+        run: |
+          aws eks update-kubeconfig --region ${{ secrets.AWS_REGION }} --name $ {{ secrets.EKS_CLUSTER_NAME }}
+
+      - name: Deploy to eks
+        run: |
+          kubectl get nodes
      
