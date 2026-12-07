@@ -9,7 +9,7 @@ on:
 
 jobs:
   call-reusable-workflow:
-    uses: geesaladurgaakhil/github_actions_cicd_project/.github/workflows/reusable.yml@main
+    uses: geesaladurgaakhil/github_actions_cicd_project/.github/workflows/reusable.yml@bfc669b52d74ecfac016188a32c1f16d27de80f1
 
     with:
       environment: testing
