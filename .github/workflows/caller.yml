@@ -1,0 +1,19 @@
+
+name: Test Cross Repository Workflow Call
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  call-reusable-workflow:
+    uses: geesaladurgaakhil/github_actions_cicd_project/.github/workflows/reusable.yml@main
+
+    with:
+      environment: testing
+      message: "Hello from Repo B"
+
+    secrets:
+      TEST_SECRET: ${{ secrets.TEST_SECRET }}
